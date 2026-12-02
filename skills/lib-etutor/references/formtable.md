@@ -63,9 +63,8 @@ Expõe `openModal()`/`closeModal()` por `ref`. Slots: `#header` e `#footer` (`{ 
 
 ## Padrão eTutor — standalone com `manualEvents`
 
-Cada linha é gravada/removida na hora no seu endpoint. O legado acumulava "adicionados/excluídos" e
-só persistia no submit — a tela mentia até o usuário salvar e perdia tudo se o salvar falhasse. Não
-reintroduza esse comportamento.
+Cada linha é gravada/removida na hora no seu endpoint. Não acumule "adicionados/excluídos" para
+persistir só no submit — a tela mentiria até o usuário salvar e perderia tudo se o salvar falhasse.
 
 ### Tabela de domínio escolhida num select
 

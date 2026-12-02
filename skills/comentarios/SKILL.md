@@ -7,7 +7,7 @@ description: Regra do projeto eTutor sobre comentários no código-fonte. Use SE
 
 Decisão do projeto (2026-09-23, commit "docs: extrai comentários de código para docs/ e limpa o
 código-fonte" em `etutor-web`): regras de negócio, restrições técnicas, bugs conhecidos do
-back-end/legado e decisões não óbvias **não vivem como comentário no código-fonte**. Vivem em
+back-end e decisões não óbvias **não vivem como comentário no código-fonte**. Vivem em
 `docs/<módulo>.md` no repositório do front (`projeto-atualizado/front-end/etutor-web/docs/`), um
 arquivo por módulo, indexados em `docs/README.md`.
 

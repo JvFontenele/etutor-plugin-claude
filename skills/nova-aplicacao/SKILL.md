@@ -22,11 +22,11 @@ Detalhes de cada componente/composable: skill `etutor:lib-etutor` (e seus `refer
 
 ## Antes de começar
 
-1. **Leia o contrato no OpenAPI publicado**, não no front legado:
+1. **Leia o contrato no OpenAPI publicado**:
    `https://dev.portaletutor.com.br/<ws>/v3/api-docs` + código em `projeto-atualizado/back-end/<ws>`.
    Rota que está no repo mas não no api-docs **não está no ar**. Os tipos espelham o OpenAPI
-   publicado. O legado (`projeto-legado/front-end/web-*`, portal Angular, JSF) serve para o
-   **layout** da tela (seções, rótulos, `cols`); `api-etutor` só onde não há `*-ws` equivalente.
+   publicado. O **layout** da tela (seções, rótulos, `cols`) vem da demanda (card, print, protótipo);
+   se faltar, pergunte. `api-etutor` só onde não há `*-ws` equivalente.
 2. **Acesso é por perfil no `modulo.ts`**, não por código de aplicação. Nada de
    `meta.application`, `/acesso-negado` ou cadastro de aplicação no `controle-acesso-ws`. Se você
    está prestes a escrever um código de 3 ou 6 dígitos numa rota, é padrão do Somar vazando.
@@ -231,7 +231,7 @@ Criar os arquivos no lugar certo é suficiente.
 
 ## Checklist final
 
-- [ ] Contrato conferido no OpenAPI publicado do `*-ws` (não no front legado nem só no DTO Java)
+- [ ] Contrato conferido no OpenAPI publicado do `*-ws` (não só no DTO Java)
 - [ ] `Page` como rota-pai; `meta.layout`, `meta.title` e `meta.modulo` preenchidos; nenhum `meta.application`
 - [ ] Application listada em `aplicacoes` do `modulo.ts` (e `perfis` do módulo preenchido, se módulo novo)
 - [ ] `services/<backend>/api.ts` com o context-path correto, dentro do próprio módulo

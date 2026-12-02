@@ -57,8 +57,8 @@ Leia o arquivo de referência da tarefa em mãos **antes** de escrever código:
 8. **Fonte da verdade das APIs é o OpenAPI publicado do back-end**
    (`https://dev.portaletutor.com.br/<ws>/v3/api-docs`) e o código em
    `projeto-atualizado/back-end/<ws>`. Os tipos do front espelham o **OpenAPI publicado** — o DTO Java
-   pode estar à frente do que está deployado. O legado (`projeto-legado/back-end`, `api-etutor`) só
-   vale onde a funcionalidade ainda não migrou.
+   pode estar à frente do que está deployado. `api-etutor` só vale onde ainda não há `*-ws`
+   equivalente.
 9. **Módulo nunca importa de outro módulo**, e código fora de `src/modules/` (core, router, layouts,
    header) nunca importa de dentro de um módulo. O compartilhado vive em `src/core` e `src/utils`;
    **não existe `src/services`**. Cada service fica com o dono (`modules/<m>/services/<backend>/`,

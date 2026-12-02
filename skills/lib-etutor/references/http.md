@@ -18,7 +18,7 @@ chamada vai direto ao back-end, via CORS. Não há gateway único.
 | `/servidor-ws` | `servidor-ws` | `professor` |
 | `/portal-aluno-ws` | `portal-aluno-ws` | `portal-aluno`, `core/sessao` |
 | `/secretaria-api` | secretaria (matriz: mediação, modalidade, nível, etapa) | `gestor` (`services/secretaria-ws`) |
-| `/apietutor-0.0.1` | `api-etutor` (legado) | `gestor` — só o que ainda não tem equivalente nos `*-ws` (ver `docs/gestor.md`) |
+| `/apietutor-0.0.1` | `api-etutor` | `gestor` — só o que ainda não tem equivalente nos `*-ws` (ver `docs/gestor.md`) |
 
 Código de cada `*-ws`: `projeto-atualizado/back-end/<ws>`. Contrato publicado:
 `https://dev.portaletutor.com.br/<ws>/v3/api-docs`. **Confira o api-docs antes de assumir que uma
