@@ -20,7 +20,7 @@ chamada vai direto ao back-end, via CORS. Não há gateway único.
 | `/secretaria-api` | secretaria (matriz: mediação, modalidade, nível, etapa) | `gestor` (`services/secretaria-ws`) |
 | `/apietutor-0.0.1` | `api-etutor` | `gestor` — só o que ainda não tem equivalente nos `*-ws` (ver `docs/gestor.md`) |
 
-Código de cada `*-ws`: `projeto-atualizado/back-end/<ws>`. Contrato publicado:
+Código de cada `*-ws`: `back-end/<ws>`. Contrato publicado:
 `https://dev.portaletutor.com.br/<ws>/v3/api-docs`. **Confira o api-docs antes de assumir que uma
 rota do repositório está no ar** — o deploy pode estar atrás do código (`docs/diario.md` tem um caso).
 

@@ -15,10 +15,18 @@ back-ends `*-ws` atrás de um host único e os componentes de pessoa do Somar n�
 /plugin install etutor@etutor-plugin-claude
 ```
 
-As skills passam a ser invocadas como `etutor:lib-etutor`, `etutor:nova-aplicacao`, `etutor:testes` e
-`etutor:comentarios`.
+As skills passam a ser invocadas como `etutor:<skill>`.
 
-## Skills
+## Estrutura
+
+```
+front-end/skills/   # etutor-web e etutor-lib
+back-end/skills/    # microsserviços Java (*-ws)
+```
+
+Os dois caminhos são registrados em `.claude-plugin/plugin.json` (`skills`).
+
+## Skills de front-end
 
 | Skill | Uso |
 |---|---|
@@ -26,6 +34,12 @@ As skills passam a ser invocadas como `etutor:lib-etutor`, `etutor:nova-aplicaca
 | `etutor:nova-aplicacao` | Scaffolding de uma nova aplicação (CRUD, com abas ou seções por rota) ou módulo novo no `etutor-web`, incluindo o `modulo.ts`. |
 | `etutor:testes` | Padrão de testes do `etutor-web` (Vitest + `@vue/test-utils` + MSW + Playwright), inclusive o que ainda falta na infra. |
 | `etutor:comentarios` | Regra do projeto sobre comentários no código: regra de negócio e bug de back-end vão em `docs/<módulo>.md`, não em comentário; `CLAUDE.md` cobre só estrutura. |
+
+## Skills de back-end
+
+| Skill | Uso |
+|---|---|
+| `etutor:java-mockito-tests` | Testes unitários Java com JUnit 5 + Mockito (BDDMockito, AAA/Given-When-Then) para Services, Controllers e Components. Mesma skill que existe em `.claude/skills/` de cada `*-ws`. |
 
 ## O que mudou em relação ao plugin do Somar
 
@@ -60,10 +74,9 @@ As skills passam a ser invocadas como `etutor:lib-etutor`, `etutor:nova-aplicaca
 ## Referência de contexto
 
 O plugin documenta os padrões; o contexto de cada repositório fica nos `CLAUDE.md` e em
-`docs/*.md` de `projeto-atualizado/front-end/etutor-web/` e no `CLAUDE.md` de
-`projeto-atualizado/front-end/lib-etutor/`.
+`docs/*.md` de `front-end/etutor-web/` e no `CLAUDE.md` de
+`front-end/lib-etutor/`.
 
 ## Origem e licenças
 
-`etutor:lib-etutor`, `etutor:nova-aplicacao`, `etutor:testes` e `etutor:comentarios` são de autoria
-interna do projeto eTutor.
+Todas as skills são de autoria interna do projeto eTutor.

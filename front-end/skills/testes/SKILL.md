@@ -6,7 +6,7 @@ description: Padrão de testes do etutor-web (Vitest + @vue/test-utils + MSW + P
 # Testes — padrão do eTutor
 
 > **Contexto de diretório:** todos os paths (`src/...`, `e2e/...`) e comandos `npm` são relativos a
-> `projeto-atualizado/front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
+> `front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
 
 ## Estado atual — leia antes de começar
 

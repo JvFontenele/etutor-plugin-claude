@@ -8,7 +8,7 @@
     {
       "name": "etutor",
       "source": "./",
-      "description": "Skills do projeto eTutor: lib-etutor, nova-aplicacao, testes, comentarios."
+      "description": "Skills do projeto eTutor: front-end (lib-etutor, nova-aplicacao, testes, comentarios) e back-end (java-mockito-tests)."
     }
   ]
 }

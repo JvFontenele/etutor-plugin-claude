@@ -6,8 +6,8 @@ description: Padrões e APIs da biblioteca etutor-lib (Vue 3) com exemplos reais
 # etutor-lib — Guia de uso com exemplos reais
 
 > **Contexto de diretório:** todos os paths (`src/...`) e comandos `npm` deste guia são relativos a
-> `projeto-atualizado/front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
-> A lib fica ao lado, em `projeto-atualizado/front-end/lib-etutor/`.
+> `front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
+> A lib fica ao lado, em `front-end/lib-etutor/`.
 
 Biblioteca de componentes Vue 3 + TypeScript do eTutor. Pacote: `etutor-lib`, consumido como
 **tarball local** (`file:../lib-etutor/etutor-lib-0.0.1.tgz`). O `npm run build` da lib já gera o
@@ -56,7 +56,7 @@ Leia o arquivo de referência da tarefa em mãos **antes** de escrever código:
    afetar os outros.
 8. **Fonte da verdade das APIs é o OpenAPI publicado do back-end**
    (`https://dev.portaletutor.com.br/<ws>/v3/api-docs`) e o código em
-   `projeto-atualizado/back-end/<ws>`. Os tipos do front espelham o **OpenAPI publicado** — o DTO Java
+   `back-end/<ws>`. Os tipos do front espelham o **OpenAPI publicado** — o DTO Java
    pode estar à frente do que está deployado. `api-etutor` só vale onde ainda não há `*-ws`
    equivalente.
 9. **Módulo nunca importa de outro módulo**, e código fora de `src/modules/` (core, router, layouts,

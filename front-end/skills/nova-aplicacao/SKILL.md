@@ -6,7 +6,7 @@ description: Scaffolding de uma nova aplicação (tela CRUD) ou módulo novo no 
 # Nova aplicação / módulo — passo a passo (eTutor)
 
 > **Contexto de diretório:** todos os paths (`src/...`) e comandos `npm` são relativos a
-> `projeto-atualizado/front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
+> `front-end/etutor-web/` — entre nele antes de executar qualquer coisa.
 
 Exemplos vivos para consultar durante o scaffolding:
 
@@ -23,7 +23,7 @@ Detalhes de cada componente/composable: skill `etutor:lib-etutor` (e seus `refer
 ## Antes de começar
 
 1. **Leia o contrato no OpenAPI publicado**:
-   `https://dev.portaletutor.com.br/<ws>/v3/api-docs` + código em `projeto-atualizado/back-end/<ws>`.
+   `https://dev.portaletutor.com.br/<ws>/v3/api-docs` + código em `back-end/<ws>`.
    Rota que está no repo mas não no api-docs **não está no ar**. Os tipos espelham o OpenAPI
    publicado. O **layout** da tela (seções, rótulos, `cols`) vem da demanda (card, print, protótipo);
    se faltar, pergunte. `api-etutor` só onde não há `*-ws` equivalente.

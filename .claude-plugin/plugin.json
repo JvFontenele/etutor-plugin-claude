@@ -1,12 +1,16 @@
 {
   "name": "etutor",
-  "version": "0.3.1",
-  "description": "Skills do projeto eTutor (Tout Soluções): padrões de implementação do etutor-web e da etutor-lib (lib-etutor, nova-aplicacao, testes, comentarios).",
+  "version": "0.4.0",
+  "description": "Skills do projeto eTutor (Tout Soluções): front-end (lib-etutor, nova-aplicacao, testes, comentarios) e back-end (java-mockito-tests).",
   "author": {
     "name": "João Fontenele",
     "email": "jvfont80@gmail.com",
     "url": "https://github.com/JvFontenele"
   },
   "homepage": "https://github.com/JvFontenele/etutor-plugin-claude",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./front-end/skills/",
+    "./back-end/skills/"
+  ]
 }
