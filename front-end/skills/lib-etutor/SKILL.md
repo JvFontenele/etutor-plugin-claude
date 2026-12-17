@@ -86,6 +86,12 @@ Lista de vínculos usa o **`FormTable` genérico** com o serviço do módulo
 **endereço** é o `formAddress` reescrito para o eTutor (CEP via viacep + mapa, sem selects) — ver
 [references/formularios.md](references/formularios.md#formaddress).
 
+Componentes **trazidos da `somar-lib`** (2026-12-17): `PageKanban` (ver
+[references/views-tabelas.md](references/views-tabelas.md#pagekanban--quadro-por-situação)), o padrão
+único de modais ([views-tabelas.md](references/views-tabelas.md#padrão-de-modais)) e os primitivos
+shadcn `CnBadge`, `CnEmpty`, `CnItem`, `CnProgress`, `CnToggle`, `CnToggleGroup`. Antes de montar
+modal à mão com o `Dialog` do shadcn, veja se `Dialog`/`DialogFields`/`ConfirmationDialog` resolvem.
+
 `formAnexo`/`formTipoAnexo` foram **removidos** da lib. `useSSEService`/`useNotificationStore` existem
 mas nenhuma tela usa.
 

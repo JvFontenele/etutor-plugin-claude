@@ -1,8 +1,11 @@
 # FormTable — tabelas com mini-formulário
 
-O `FormTable` renderiza uma tabela com um mini-formulário de adição/edição. O mini-formulário abre em
-um **modal** (`Dialog`): um botão "Adicionar" acima da tabela abre o modal vazio; a ação "Editar" de
-uma linha abre o mesmo modal pré-preenchido com a linha. Submeter fecha o modal automaticamente.
+O `FormTable` renderiza uma tabela com um mini-formulário de adição/edição. **Por padrão o
+mini-formulário fica inline, acima da tabela**: "Adicionar" grava a linha, a ação "Editar" carrega a
+linha no mesmo formulário (com o título de edição) e "Limpar" zera o form. Com a prop **`modal`**, o
+formulário vai para um `Dialog`: um botão "Adicionar" acima da tabela abre o modal vazio, "Editar"
+abre o modal pré-preenchido, o rodapé tem **Voltar** (fecha) e **Adicionar/Salvar**, e o submit fecha
+o modal.
 
 No eTutor ele aparece de **duas formas**:
 
@@ -17,14 +20,15 @@ No eTutor ele aparece de **duas formas**:
 | Prop | Tipo | Descrição |
 |---|---|---|
 | `fields` | `FormField` | campos do mini-formulário (obrigatório; passe `{}` para tabela só de leitura) |
-| `columns` | `ColumnDescriptor[]` | colunas da tabela (mesma API do `PageSearchTable`: `mask`, `cellClass`, `actions`) |
+| `columns` | `ColumnDescriptor[]` | colunas da tabela (mesma API do `PageSearchTable`: `mask`, `cellClass`, `actions`, `largura`, `alinhamento` — ver abaixo) |
 | `editable` | `boolean` | exibe ação de editar por linha |
 | `deletable` | `boolean` | exibe ação de excluir por linha (com confirmação do catálogo) |
 | `selectable` | `boolean` | exibe checkbox de seleção múltipla |
 | `expanded` | `boolean` | linha expansível |
 | `pagination` | `boolean` | paginação no cliente |
+| `modal` | `boolean` | formulário em modal (botão Adicionar + `Dialog`). Sem ela, formulário inline acima da tabela |
 | `manualEvents` | `boolean` | o componente **não** mexe na lista — você grava e recarrega via eventos |
-| `closeOnSubmit` | `boolean` (default `true`) | com `manualEvents`, `false` mantém o modal aberto após o submit |
+| `closeOnSubmit` | `boolean` (default `true`) | com `manualEvents`, `false` mantém o formulário (modal ou inline) aberto/preenchido após o submit |
 | `disabled` | `boolean` | esconde o botão Adicionar e as ações (tabela somente leitura) |
 | `label` | `string` | nome da entidade — prefixa botão e título: `label="Perfil"` → "Adicionar Perfil" / "Editar Perfil" |
 | `addButtonLabel` / `addTitle` / `editTitle` | `string` | sobrepõem o `label` individualmente |
@@ -34,8 +38,14 @@ No eTutor ele aparece de **duas formas**:
 | `v-model:data` | `object` | estado dos campos do mini-formulário |
 | `v-model:selectedItems` | `any[]` | itens selecionados (com `selectable`) |
 
-Expõe `openModal()`/`closeModal()` por `ref`. Slots: `#header` e `#footer` (`{ data }`) e
+Expõe `openModal()`/`closeModal()` por `ref` (sem `modal`, `closeModal()` só limpa o formulário). Slots: `#header` e `#footer` (`{ data }`) e
 `#expanded` (`{ data, dataRow }`, com `expanded`). Como campo do `DynamicForm`, `name` é obrigatório.
+
+Largura e alinhamento funcionam como no `PageSearchTable`
+([views-tabelas.md](views-tabelas.md#columndescriptor)): `largura` número = %, string = CSS
+(`"90px"`), como preferência num layout automático; `alinhamento` vale para cabeçalho e célula. Para posicionar a coluna de ações que o `FormTable` cria (`editable`/`deletable`), declare-a
+você: `{ value: "actions", largura: "90px", alinhamento: "center" }` — as ações de editar/excluir entram
+nela.
 
 ## Eventos
 
@@ -45,7 +55,7 @@ Expõe `openModal()`/`closeModal()` por `ref`. Slots: `#header` e `#footer` (`{ 
 | `edit` | `{ data, index }` | submit em modo edição — `data` são os valores do form, `index` a posição da linha |
 | `delete` | `{ index, ...linha }` | exclusão confirmada de uma linha |
 | `initEdit` | `{ index, rowData }` | clique em editar, depois de copiar a linha para o mini-formulário |
-| `clear` | — | sempre que o modal fecha (submit, Limpar, backdrop/Esc). É o único ponto de reset — use para zerar refs auxiliares |
+| `clear` | — | sempre que o formulário é encerrado (submit, Limpar, Voltar, backdrop/Esc do modal). É o único ponto de reset — use para zerar refs auxiliares |
 | `update:data` / `update:selectedItems` | | mudança no mini-formulário / na seleção |
 
 > **`edit` recebe `{ data, index }`, não a linha.** O `id` da linha não vem garantido em `data`;
@@ -55,7 +65,8 @@ Expõe `openModal()`/`closeModal()` por `ref`. Slots: `#header` e `#footer` (`{ 
 > `{ ...linhaAtual, ...valoresDoMiniFormulario }` — propriedades que não são campo do mini-formulário
 > (tipicamente `id`) são preservadas. Isso permite **omitir** um campo inteiro no modo edição.
 
-> **Botão "Limpar" só existe no modo adição.**
+> **Rodapé do formulário:** inline tem **Limpar** + Adicionar/Salvar; no `modal` tem **Voltar** (fecha)
+> + Adicionar/Salvar — o mesmo padrão dos outros modais da lib.
 
 > **Campos `disabled` continuam sendo validados no submit.** O vee-validate não pula `rules` de campos
 > desabilitados — uma regra "não repita este item" dispara contra a própria linha em edição se não

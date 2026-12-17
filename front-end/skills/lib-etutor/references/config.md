@@ -196,6 +196,22 @@ const ctx = getContextoDiario();                        // Ref<DiarioCtx | null>
 
 Limpe com `setContextoDiario(null)` ao sair da sessão (já feito no header e no portal do aluno).
 
+### Cabeçalho de contexto genérico (`InfoContexto`)
+
+Para mostrar um contexto fixo da tela no mesmo visual do `InfoDiario` (rótulo: valor, em colunas,
+com botão de mostrar/ocultar), use `InfoContexto` com uma lista de itens — ex.:
+`modules/escola/components/CabecalhoTurma.vue`.
+
+```vue
+<!-- o Page tem o alvo #page-info-contexto ao lado do breadcrumb -->
+<Teleport defer to="#page-info-contexto">
+  <InfoContexto v-model:show="show" :itens="[{ label: 'Turma', valor: turma.nome }, { label: 'Turno', valor: turma.turno }]" />
+</Teleport>
+```
+
+Props: `itens: ItemContexto[]` (`{ label, valor? }`), `showHandler` (padrão `true`), `v-model:show`.
+Só aparece em telas `lg` ou maiores.
+
 ## Toast
 
 ```ts
@@ -320,12 +336,13 @@ pré-assinada — ver [http.md](http.md#download--visualização).
 | `splitBase64(base64)` | separa Data URL em conteúdo e tipo MIME |
 | `toBase64(file)` | `File` → base64 Data URL |
 | `normalizarTexto(texto)` | remove acentos, minúsculas e trim (busca) |
+| `limparDocumento(valor)` | tira a máscara de CPF/CNPJ para enviar ao back (mantém letras do CNPJ alfanumérico, em maiúsculas). Não use `replace(/\D/g, "")` em documento |
 
 ### Dialogs programáticos (`utils/render`)
 
 | Função | Descrição |
 |---|---|
-| `renderDialogConfirmation(opt)` | confirmação → `Promise<boolean>` |
+| `renderDialogConfirmation(opt)` | confirmação → `Promise<boolean>`; `confirmLabel` define o verbo do botão (padrão "Confirmar") |
 | `renderDialogCorrelative(opt)` | sucesso com número de protocolo |
 | `renderDialogGoogleMaps(coord)` | mapa com coordenadas |
 | `renderDialogPhotos(opt)` | carrossel de fotos/anexos |

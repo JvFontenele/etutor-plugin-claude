@@ -27,7 +27,7 @@ Lista do `componentsMap` (`lib-etutor/src/components/lib/fields/FormTypes.ts`):
 | `"inputMatricula"` | InputMatricula | |
 | `"inputCurrency"` | InputCurrency | |
 | `"inputQuantity"` | InputQuantity | `props.precision: 0` para `Integer` no back-end |
-| `"inputDate"` | InputDate | trabalha em `dd/MM/yyyy`; back-ends em `yyyy-MM-dd` → use `isoParaBr`/`brParaIso` |
+| `"inputDate"` | InputDate | trabalha em `dd/MM/yyyy`; back-ends em `yyyy-MM-dd` → use `isoParaBr`/`brParaIso`. Ano abaixo de 1900 é recusado. `props.disabledDays: (dia: Date) => boolean` bloqueia dias no calendário (ex.: fins de semana, fora do ano letivo) |
 | `"inputDateRange"` | InputDateRange | |
 | `"inputCoordinate"` | InputCoordinate | |
 | `"inputIcon"` | InputIcon | **seletor de ícone** lucide (o valor é o nome do ícone). Ícone clicável dentro do input é `is: "input"` com `props: { icon: "Search" }` + `events: { "click:icon": ... }` |
@@ -40,8 +40,8 @@ Lista do `componentsMap` (`lib-etutor/src/components/lib/fields/FormTypes.ts`):
 | `"checklist"` | ChecklistField | lista de checkboxes com `fnOptions` — o valor é um **array de ids** |
 | `"button"` | Button | botão inline no formulário |
 | `"titulo"` | Title | separador visual / subtítulo (`props: { text, type: "subtitle" }`) |
-| `"formTable"` | FormTable | tabela com mini-formulário em modal — ver [formtable.md](formtable.md) |
-| `"formFileManager"` | FormFileManager | anexos com upload direto no S3 (`gestao-documentos-ws`) — ver [http.md](http.md#upload-de-arquivo-s3) |
+| `"formTable"` | FormTable | tabela com mini-formulário (inline; em modal com `props.modal`) — ver [formtable.md](formtable.md) |
+| `"formFileManager"` | FormFileManager | anexos com upload direto no S3 (`gestao-documentos-ws`) — ver [http.md](http.md#upload-de-arquivo-s3). `props.validarArquivo: (file) => true \| string \| Promise<…>` recusa o arquivo antes do upload (a string vira a mensagem); `props.modoInicial: "table" \| "grid"` (padrão `"table"`) |
 | `"tablePagination"` | FormTablePagination | tabela inline com paginação |
 | `"slot"` | SlotFields | conteúdo customizado via slot |
 | `"generic"` | GenericField | campo genérico (renderiza componente arbitrário) |
@@ -318,6 +318,7 @@ O campo `is: "select"` busca opções automaticamente via `fnOptions` em `props`
 | `optionDisabled` | `(item) => boolean` | desabilita opções (ex.: já presentes na lista) |
 | `fnParams` | `any` | **um único argumento** do `execute` (array **não** é espalhado). Não é observado: mudou → troque a `key` |
 | `returnObject` | `boolean` | armazena o objeto inteiro em vez de só `optionValue` |
+| `optionDescription` | `string` | propriedade com texto de apoio exibido só na lista ("**rótulo** — descrição"); a busca considera rótulo e descrição |
 | `multiple` | `boolean` | seleção múltipla |
 
 Opções fixas vão em `options` (ou `props.options`) sem `fnOptions` — ex.: o select "Tabela" de

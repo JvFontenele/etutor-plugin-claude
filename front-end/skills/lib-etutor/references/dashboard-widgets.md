@@ -29,6 +29,7 @@ type WidgetLayout = {
   y: number;
   w: number;
   h: number;
+  subtitle?: string;   // linha abaixo do título, em qualquer tipo de widget
 };
 
 type WidgetConfig = ChartWidgetConfig | MetricWidgetConfig | TableWidgetConfig;
@@ -36,6 +37,7 @@ type WidgetConfig = ChartWidgetConfig | MetricWidgetConfig | TableWidgetConfig;
 type ChartWidgetConfig = WidgetLayout & {
   type: "chart";
   data: ChartData;   // estende EChartsOption + { categories?, series? }
+  events?: Record<string, (params: any) => void>;   // eventos do ECharts (`click`, `datazoom`...) via chart.on
 };
 
 type MetricWidgetConfig = WidgetLayout & {
@@ -48,7 +50,6 @@ type TableWidgetConfig = WidgetLayout & {
   type: "table";
   value: any[];
   headers?: TableHeader[];   // { text, value }
-  subtitle?: string;
 };
 ```
 

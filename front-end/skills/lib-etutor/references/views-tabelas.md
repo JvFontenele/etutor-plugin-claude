@@ -330,6 +330,37 @@ const itens = computed<ItemRelatorio[]>(() => [
 Os dois vivem no módulo `gestor`; para outro módulo, mova para `src/utils` em vez de importar de
 `gestor`. O `escola` tem o seu próprio `abrirRelatorio` em `escola/utils/arquivos.ts`.
 
+## Padrão de modais
+
+Todo modal da lib segue o mesmo desenho — use os componentes prontos em vez de montar o
+`Dialog` do shadcn à mão:
+
+- **Título** com `TitleLib`, sem fio separador; **descrição** opcional logo abaixo (lida pelo leitor
+  de tela; quebra de linha com `\n` é respeitada).
+- **Rodapé**: **Voltar** à esquerda (fecha) e a ação principal à direita (Salvar, Confirmar, o verbo
+  da ação). Exclusão é a exceção: **Não** (vermelho) / **Sim** (verde). No slot `#footer` use sempre
+  `GroupButtons` com `closeOnBack`:
+  - só leitura: `<GroupButtons closeOnBack @back="aberto = false" />` (só o Voltar);
+  - ação simples: `<GroupButtons closeOnBack titleSave="Finalizar" @back="aberto = false" @save="finalizar" />`;
+  - ação com estado (`disabled`) ou várias ações: botões no slot do `GroupButtons`, a principal como
+    `SaveButton` — `<GroupButtons closeOnBack @back="aberto = false"><SaveButton :disabled="salvando" @click="enviar">Enviar</SaveButton></GroupButtons>`.
+
+  **Nunca** `GroupButtons`/`GoBackButton` sem `closeOnBack` num modal (o Voltar faz `router.back()` e
+  sai da tela) nem `PageGroupButtons` (teleporta para o rodapé da página). Com `closeOnBack` o
+  `GoBackButton` emite `back`, não `click`. Sem rodapé (`<template #footer><div /></template>`) o modal
+  só fecha pelo X — não faça.
+- Ao abrir, o foco vai para o **primeiro campo** do modal (não para o "?" de ajuda).
+- Conteúdo fica **fora** do `DialogDescription`. Modal sem descrição passa
+  `:aria-describedby="undefined"` ao `DialogContent` (o `Dialog` da lib já faz isso sozinho).
+
+| Componente | Quando |
+|---|---|
+| `Dialog` (o `DialogDefault` da lib) | modal genérico: props `title`, `description?`, `class?`; slot default (conteúdo) e `#footer` (padrão: Voltar/Salvar, emite `back`/`save`) |
+| `DialogFields` | modal que é só um formulário |
+| `ConfirmationDialog` / `renderDialogConfirmation` | confirmação: Cancelar + `confirmLabel` (padrão "Confirmar"); `excluir` troca para Não/Sim |
+| `DialogCorrelative` / `renderDialogCorrelative` | aviso com número/protocolo e botão copiar |
+| `DialogImageCarousel` | visualizador de imagens em tela cheia (setas do teclado, contador "1 de N") |
+
 ## Dialog com formulário — `DialogFields`
 
 Formulário em modal é o `DialogFields`: ele já valida e emite `save` com o `transformData()`.
@@ -351,9 +382,9 @@ Usado em `escola/applications/manter-caixa-escolar/views/index.vue`, `components
 O botão Voltar emite `back`. `renderDialogForm` (programático) está **comentado na lib** — não abre
 nada; use o componente.
 
-### `Dialog` cru
+### `Dialog` da lib (conteúdo composto)
 
-Só quando o modal não é um formulário único (conteúdo composto, várias tabelas):
+Quando o modal não é um formulário único (conteúdo composto, várias tabelas):
 
 ```vue
 <script setup lang="ts">
@@ -371,7 +402,7 @@ async function onSaveModal() {
 <template>
   <!-- o Dialog da lib emite `back`, não `close` (diferente do Somar) -->
   <Dialog class="min-w-[1000px]" v-model:open="openDialog" title="Registrar" @back="openDialog = false" @save="onSaveModal">
-    <DynamicForm ref="formModal" class="px-4" :fields="fieldsModal" v-model="itemSelecionado" />
+    <DynamicForm ref="formModal" :fields="fieldsModal" v-model="itemSelecionado" />
   </Dialog>
 </template>
 ```
@@ -382,12 +413,14 @@ async function onSaveModal() {
 import { renderDialogConfirmation } from "etutor-lib";
 
 const confirmou = await renderDialogConfirmation({
-  title: "Confirmar exclusão",
-  message: "Deseja realmente excluir este registro?",
+  title: "Gerar termo",
+  message: "O termo será gerado com os dados atuais.",
+  confirmLabel: "Gerar termo",   // botões: Cancelar / Gerar termo (padrão "Confirmar")
 });
 if (!confirmou) return;
-await deleteItem.execute(id);
 ```
+
+Exclusão em ação de linha usa `confirmation: true` em `Actions` (sai com Não/Sim).
 
 ## PageSearchTable
 
@@ -407,7 +440,9 @@ colunas e passa as funções.
 | `selectable` / `expanded` / `showActions` | `boolean` | seleção múltipla / linha expansível / coluna de ações (padrão `true`) |
 | `showPdfExport` | `boolean` | botão de exportar a tabela em PDF (opt-in) |
 | `pdfConfig` | `ExportToPDFOptions` | título, orientação, logo, fonte do PDF |
+| `xlsxConfig` | `{ cabecalho?, titulo?, subtitulo?, logo?, filtros?, resumo? }` | blocos acima da tabela no XLSX: cabeçalho (logo + título — sem `titulo`, usa o `meta.title` da rota — + emissão), filtros aplicados e totalizadores (`ResumoXLSX[]`). Sem a prop, o XLSX sai só com a tabela |
 | `@add` / `@clear` | evento | botão de criação / limpar filtros |
+| `#before-table` | slot | conteúdo entre os botões do filtro e a tabela (ex.: totalizadores) |
 
 Com `meta.codigo` na rota, o filtro é guardado e restaurado ao voltar para a listagem (ver
 [config.md](config.md#rotas-da-application-applicationsapproutests)). O filtro aplicado é congelado
@@ -427,7 +462,7 @@ interface ColumnDescriptor<T = any> {
   sortByValue?: string;                       // campo de ordenação diferente do value
   defaultSort?: "asc" | "desc";
   mask?: (value: any) => string;              // formata o valor exibido
-  largura?: number | string;                  // largura no desktop: número = px, string = CSS ("20%")
+  largura?: number | string;                  // desktop: número = % da tabela (25), string = CSS ("120px", "10rem")
   alinhamento?: "left" | "center" | "right";  // cabeçalho + célula no desktop (PDF usa pdf.alignment)
   cellClass?: string | ((row: any) => string);// classe CSS (condicional) — recebe a linha (row.original)
   cellRenderer?: (row: Row<T>) => VNode;      // recebe o Row do TanStack: o dado está em row.original
@@ -440,6 +475,13 @@ interface ColumnDescriptor<T = any> {
 }
 ```
 
+**Largura é preferência, não trava** (mesmo modelo da `somar-lib`): o layout da tabela continua
+automático, o conteúdo pode alargar a coluna e coluna sem `largura` se ajusta ao conteúdo. Para
+pixels, use string (`largura: "64px"`) — número é **%**. O cabeçalho quebra linha. A coluna de
+ações tem `1%` por padrão (encolhe ao botão); `{ value: "actions", largura, alinhamento }` sobrepõe.
+Deixe a **primeira coluna** no alinhamento padrão (à esquerda). Vale igual no `DataTable`
+(`PageSearchTable`, `Table`) e no `FormTable`.
+
 ### `Actions` — ações de linha
 
 ```ts
@@ -450,6 +492,7 @@ interface Actions {
   link?: (event: EventProps) => string | RouteLocationRaw;        // navegação
   onClick?: (event: EventProps) => void;                          // handler (pode ser async)
   disable?: (event: EventProps) => boolean;
+  show?: (event: EventProps) => boolean;                          // false esconde a ação nesta linha
 
   confirmation?: boolean;                                         // diálogo de confirmação antes do onClick
   titleConfirmation?: string | ((event: EventProps) => string);
@@ -476,6 +519,10 @@ Use `link` **ou** `onClick`, não os dois. Em `onClick` que altera dados, chame
 },
 ```
 
+Ação que só vale para algumas linhas usa `show` (some do menu) em vez de `disable` (aparece
+desabilitada) — ex.: `show: ({ rowData }) => !aprovado(rowData)` em
+`escola/.../prestacao-contas/PrestacaoContasTab/usePrestacaoContasTab.ts`.
+
 ### Máscaras em colunas
 
 ```ts
@@ -484,6 +531,37 @@ Use `link` **ou** `onClick`, não os dois. Em `onClick` que altera dados, chame
 { value: "tamanho",      title: "Tamanho (M2)",     mask: maskDecimal },
 { value: "lotacoes",     title: "Lotações",         mask: (v) => (v ?? []).map((l: any) => l.unidadeEnsinoNome).join(", ") || "—" },
 ```
+
+## PageKanban — quadro por situação
+
+Par do `PageSearchTable` para telas de fluxo por situação: filtros no topo + raias. Usa a mesma
+chave do `useFilterStore` (path da rota), então tabela e kanban na mesma rota compartilham o filtro.
+
+```vue
+<PageKanban
+  v-model:data="filtro"
+  :fields="filtroFields"
+  :columns="[{ value: 1, title: 'Pendente', color: 'bg-amber-500' }, { value: 2, title: 'Aprovado', color: 'bg-emerald-500' }]"
+  column-key="situacaoId"
+  :query-fn="api.getPaginated"
+  :can-move="({ from, to }) => to.value !== 1"
+  :move="async ({ item, to }) => { await mudarSituacao.execute(item.id, to.value) }"
+  @open="(item) => router.push(`./${item.id}`)"
+>
+  <template #card="{ item }">{{ item.nome }}</template>
+</PageKanban>
+```
+
+| Prop | Descrição |
+|---|---|
+| `columns: KanbanColumn[]` / `columnKey` | raias (`{ value, title, color? }`) e o campo do item comparado com `value` |
+| `queryFn` | mesma assinatura do `PageSearchTable` (aceita página ou array); traz **uma** página (`pageSize`, padrão 500) |
+| `canMove` / `move` | `canMove` decide as raias que aceitam o card; `move` executa (confirmação, API) — devolver `false` cancela. Depois de mover, o quadro recarrega |
+| `cardTitle` / `cardClass` | título padrão do card e classes extras por item (sem usar o slot `card`) |
+| `filtrosPrincipais` | chaves de `fields` sempre visíveis; as demais ficam atrás de "Mais filtros" |
+| `addButtonLabel`, `extraParams`, `itemKey` | como no `PageSearchTable` (`itemKey` padrão `id`) |
+
+Eventos: `add`, `open(item)`. Card só se move por arrasto.
 
 ## Exportação
 
